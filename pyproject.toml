@@ -1,0 +1,38 @@
+[project]
+name = "flow-poc"
+version = "0.1.0"
+description = "One slice of a multi-tenant processing design: work rows, an atomic claim, retries from the row, fair shares and row-level security."
+requires-python = ">=3.14"
+dependencies = [
+    "fastapi==0.168.3",
+    "psycopg[binary,pool]==3.3.10",
+    "pydantic-settings==2.16.4",
+    "pyjwt==2.15.1",
+    "uvicorn==0.58.0",
+]
+
+[build-system]
+requires = ["uv_build==0.10.11"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "httpx==0.29.0",
+    "mypy==2.5.0",
+    "pytest==9.2.0",
+    "ruff==0.17.8",
+]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "RUF"]
+
+[tool.mypy]
+strict = true
+plugins = ["pydantic.mypy"]
+files = ["src", "tests"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
