@@ -9,4 +9,7 @@ dist/
 .env.*
 !.env.example
 .idea/
+.terraform/
+*.tfstate
+*.tfstate.*
 .DS_Store
